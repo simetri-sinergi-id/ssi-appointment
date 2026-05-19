@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 14.0\n"
+"Project-Id-Version: Odoo Server 15.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,11 +18,10 @@ msgstr ""
 #, python-format
 msgid ""
 "\n"
-"            Context: Cancel appointment schedule\n"
-"            Database ID: %s\n"
-"            Problem: There is appointment request associate with this schedule\n"
-"            Solution: Cancel appointment request\n"
-"            "
+"Context: Cancel appointment schedule\n"
+"Database ID: %(id)s\n"
+"Problem: There is appointment request associate with this schedule\n"
+"Solution: Cancel appointment request\n"
 msgstr ""
 
 #. module: ssi_appointment_request
@@ -145,6 +144,16 @@ msgid "Appointment Type"
 msgstr ""
 
 #. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_schedule__request_id
+msgid "Appointment request linked to this schedule."
+msgstr ""
+
+#. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__appointment_id
+msgid "Appointment schedule assigned to fulfill this request."
+msgstr ""
+
+#. module: ssi_appointment_request
 #: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__approval_template_id
 msgid "Approval Configuration"
 msgstr ""
@@ -175,6 +184,11 @@ msgstr ""
 #. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__message_attachment_count
 msgid "Attachment Count"
+msgstr ""
+
+#. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__allowed_appointment_ids
+msgid "Available appointment schedules matching this request criteria."
 msgstr ""
 
 #. module: ssi_appointment_request
@@ -241,6 +255,11 @@ msgid "Cancelled"
 msgstr ""
 
 #. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__type_id
+msgid "Category of appointment being requested."
+msgstr ""
+
+#. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__commercial_partner_id
 msgid "Commercial Contact"
 msgstr ""
@@ -290,6 +309,11 @@ msgid "Contact"
 msgstr ""
 
 #. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__partner_id
+msgid "Contact person (individual) submitting the appointment request."
+msgstr ""
+
+#. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__create_uid
 msgid "Created by"
 msgstr ""
@@ -300,10 +324,20 @@ msgid "Created on"
 msgstr ""
 
 #. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__state
+msgid "Current workflow state of the appointment request."
+msgstr ""
+
+#. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__date
 #: model_terms:ir.ui.view,arch_db:ssi_appointment_request.appointment_request_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_appointment_request.appointment_request_view_search
 msgid "Date"
+msgstr ""
+
+#. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__appointment_date
+msgid "Date of the assigned appointment schedule."
 msgstr ""
 
 #. module: ssi_appointment_request
@@ -313,8 +347,6 @@ msgstr ""
 
 #. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__display_name
-#: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_schedule__display_name
-#: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_type__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -337,11 +369,6 @@ msgid "Followers"
 msgstr ""
 
 #. module: ssi_appointment_request
-#: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__message_channel_ids
-msgid "Followers (Channels)"
-msgstr ""
-
-#. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__message_partner_ids
 msgid "Followers (Partners)"
 msgstr ""
@@ -352,9 +379,12 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: ssi_appointment_request
+#: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__id
-#: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_schedule__id
-#: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_type__id
 msgid "ID"
 msgstr ""
 
@@ -386,8 +416,6 @@ msgstr ""
 
 #. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request____last_update
-#: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_schedule____last_update
-#: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_type____last_update
 msgid "Last Modified on"
 msgstr ""
 
@@ -399,6 +427,12 @@ msgstr ""
 #. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__allowed_appointee_ids
+msgid ""
+"List of users eligible to handle this appointment type (from type settings)."
 msgstr ""
 
 #. module: ssi_appointment_request
@@ -427,6 +461,13 @@ msgstr ""
 #. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__appointment_method
 msgid "Method"
+msgstr ""
+
+#. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__date_offset
+msgid ""
+"Minimum number of days from the requested date before the appointment can be"
+" scheduled."
 msgstr ""
 
 #. module: ssi_appointment_request
@@ -470,6 +511,12 @@ msgid "Number of Actions"
 msgstr ""
 
 #. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_type__request_date_offset
+msgid ""
+"Number of days from today that the appointment must be scheduled after."
+msgstr ""
+
+#. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__message_has_error_counter
 msgid "Number of errors"
 msgstr ""
@@ -500,8 +547,18 @@ msgid "Online"
 msgstr ""
 
 #. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__commercial_partner_id
+msgid "Parent company of the contact person."
+msgstr ""
+
+#. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__policy_template_id
 msgid "Policy Template"
+msgstr ""
+
+#. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__cancel_reason_id
+msgid "Reason for cancelling this document."
 msgstr ""
 
 #. module: ssi_appointment_request
@@ -516,6 +573,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__rejected
 #: model:ir.model.fields.selection,name:ssi_appointment_request.selection__appointment_request__state__reject
 msgid "Rejected"
+msgstr ""
+
+#. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__date
+msgid "Requested date for the appointment."
 msgstr ""
 
 #. module: ssi_appointment_request
@@ -550,8 +612,18 @@ msgid ""
 msgstr ""
 
 #. module: ssi_appointment_request
+#: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__reviewer_id
+msgid "Reviewer"
+msgstr ""
+
+#. module: ssi_appointment_request
 #: model:ir.model.fields.selection,name:ssi_appointment_request.selection__appointment_request__state__done
 msgid "Schedule"
+msgstr ""
+
+#. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__appointee_id
+msgid "Staff member assigned to handle this appointment request."
 msgstr ""
 
 #. module: ssi_appointment_request
@@ -582,8 +654,18 @@ msgid "Time Slot"
 msgstr ""
 
 #. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__appointment_time_slot_id
+msgid "Time slot of the assigned appointment schedule."
+msgstr ""
+
+#. module: ssi_appointment_request
 #: model:ir.model.fields,field_description:ssi_appointment_request.field_appointment_request__title
 msgid "Title"
+msgstr ""
+
+#. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__title
+msgid "Title or subject of the appointment request."
 msgstr ""
 
 #. module: ssi_appointment_request
@@ -636,6 +718,14 @@ msgid ""
 msgstr ""
 
 #. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+
+#. module: ssi_appointment_request
 #: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__active_approver_user_ids
 msgid "Users that can approve/reject document"
 msgstr ""
@@ -668,4 +758,9 @@ msgstr ""
 #. module: ssi_appointment_request
 #: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__website_message_ids
 msgid "Website communication history"
+msgstr ""
+
+#. module: ssi_appointment_request
+#: model:ir.model.fields,help:ssi_appointment_request.field_appointment_request__appointment_method
+msgid "Whether the appointment will be conducted online or in person."
 msgstr ""
