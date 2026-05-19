@@ -1,7 +1,6 @@
 exclude: |
   (?x)
   # NOT INSTALLABLE ADDONS
-  ^ssi_appointment/|
   ^ssi_appointment_project/|
   ^ssi_appointment_request/|
   ^ssi_appointment_request_work_log/|
