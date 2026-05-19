@@ -1,6 +1,5 @@
-# Copyright 2022 OpenSynergy Indonesia
-# Copyright 2022 PT. Simetri Sinergi Indonesia
-# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+# Copyright 2026 PT. Simetri Sinergi Indonesia
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
@@ -70,6 +69,7 @@ class AppointmentSchedule(models.Model):
         readonly=True,
         states={"draft": [("readonly", False)]},
         default="-",
+        help="Title or short description of this appointment schedule.",
     )
     partner_id = fields.Many2one(
         string="Contact",
@@ -86,12 +86,14 @@ class AppointmentSchedule(models.Model):
                 ("readonly", False),
             ],
         },
+        help="The contact person associated with this appointment.",
     )
     commercial_partner_id = fields.Many2one(
         string="Commercial Contact",
         comodel_name="res.partner",
         related="partner_id.commercial_partner_id",
         store=True,
+        help="Commercial entity of the contact (company or parent partner).",
     )
     appointee_id = fields.Many2one(
         string="Appointee",
@@ -103,12 +105,15 @@ class AppointmentSchedule(models.Model):
                 ("readonly", False),
             ],
         },
+        help="The user who will conduct this appointment.",
     )
     allowed_type_ids = fields.Many2many(
         string="Allowed Type User",
         comodel_name="appointment_type",
         related="appointee_id.allowed_appointment_type_ids",
         store=False,
+        help="Appointment types allowed for the selected appointee "
+        "(computed from appointee settings).",
     )
     type_ids = fields.Many2many(
         string="Allowed Types",
@@ -123,6 +128,7 @@ class AppointmentSchedule(models.Model):
                 ("readonly", False),
             ],
         },
+        help="Appointment types selected for this schedule.",
     )
     type_id = fields.Many2one(
         string="Type",
@@ -136,6 +142,7 @@ class AppointmentSchedule(models.Model):
                 ("required", False),
             ],
         },
+        help="The specific appointment type selected for this schedule.",
     )
     time_slot_id = fields.Many2one(
         string="Time Slot",
@@ -144,6 +151,7 @@ class AppointmentSchedule(models.Model):
         ondelete="restrict",
         readonly=True,
         states={"draft": [("readonly", False)]},
+        help="The time slot allocated for this appointment.",
     )
     appointment_method = fields.Selection(
         string="Method",
@@ -156,17 +164,21 @@ class AppointmentSchedule(models.Model):
         required=True,
         readonly=True,
         states={"draft": [("readonly", False)]},
+        help="Indicates whether the appointment will be held online or in-person.",
     )
     appointment_invitation_link = fields.Char(
         string="Invitation Link",
+        help="URL link sent to participants for joining the online appointment.",
     )
     appointment_video_link = fields.Char(
         string="Video Link",
+        help="URL of the video call recording or live session for this appointment.",
     )
     host_id = fields.Many2one(
         comodel_name="res.users",
         string="Host",
         required=False,
+        help="The user who hosts or facilitates this appointment session.",
     )
     co_appointee_ids = fields.Many2many(
         comodel_name="res.users",
@@ -175,6 +187,7 @@ class AppointmentSchedule(models.Model):
         column1="schedule_id",
         column2="type_id",
         required=False,
+        help="Additional users participating as co-appointees in this appointment.",
     )
 
     @api.model
@@ -187,6 +200,7 @@ class AppointmentSchedule(models.Model):
         readonly=True,
         states={"draft": [("readonly", False)]},
         default=lambda self: self._default_date(),
+        help="The scheduled date for this appointment.",
     )
     state = fields.Selection(
         string="State",
@@ -204,6 +218,7 @@ class AppointmentSchedule(models.Model):
         default="draft",
         required=True,
         readonly=True,
+        help="Current workflow state of the appointment schedule.",
     )
 
     @api.model

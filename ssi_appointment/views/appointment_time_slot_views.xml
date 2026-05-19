@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- Copyright 2022 OpenSynergy Indonesia
-     Copyright 2022 PT. Simetri Sinergi Indonesia
+<!-- Copyright 2026 PT. Simetri Sinergi Indonesia
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
 <record id="appointment_time_slot_view_search" model="ir.ui.view">
@@ -23,8 +22,9 @@
     <field name="mode">primary</field>
     <field name="arch" type="xml">
         <data>
-            <xpath expr="//field[@name='id']" position="before">
+            <xpath expr="//field[@name='code']" position="before">
                 <field name="sequence" widget="handle" />
+                <field name="id" />
             </xpath>
         </data>
     </field>

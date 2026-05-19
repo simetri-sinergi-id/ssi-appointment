@@ -1,9 +1,7 @@
 exclude: |
   (?x)
   # NOT INSTALLABLE ADDONS
-  ^ssi_appointment/|
   ^ssi_appointment_project/|
-  ^ssi_appointment_request/|
   ^ssi_appointment_request_work_log/|
   ^ssi_appointment_schedule_state_change_constrain/|
   ^ssi_appointment_work_log/|
