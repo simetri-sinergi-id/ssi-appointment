@@ -5,10 +5,10 @@
 {
     "name": "Appointment Request - Work Log Integration",
     "version": "14.0.1.0.0",
-    "website": "https://simetri-sinergi.id",
+    "website": "https://github.com/simetri-sinergi-id/ssi-appointment",
     "author": "PT. Simetri Sinergi Indonesia, OpenSynergy Indonesia",
     "license": "AGPL-3",
-    "installable": True,
+    "installable": False,
     "depends": [
         "ssi_appointment",
         "ssi_work_log_mixin",
