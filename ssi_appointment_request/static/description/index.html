@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appointment Request</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0d1b2a;
+            color: #e0e6f0;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        h1 {
+            color: #4caf91;
+            font-size: 2rem;
+            margin-bottom: 4px;
+        }
+        h2 {
+            color: #4caf91;
+            font-size: 1.2rem;
+            margin-top: 36px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h2 img {
+            width: 24px;
+            height: 24px;
+        }
+        .subtitle {
+            color: #8fa8c8;
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+        }
+        .badge {
+            display: inline-block;
+            background: #1e3a5f;
+            color: #4caf91;
+            border-radius: 4px;
+            padding: 2px 10px;
+            font-size: 0.8rem;
+            margin-right: 6px;
+            margin-bottom: 16px;
+        }
+        ul {
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        .section {
+            background: #112236;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+        }
+        a {
+            color: #4caf91;
+        }
+        code {
+            background: #1e3a5f;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        .credits-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .credits-table td {
+            padding: 6px 12px;
+            border-bottom: 1px solid #1e3a5f;
+        }
+        .credits-table td:first-child {
+            color: #8fa8c8;
+            width: 160px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Appointment Request</h1>
+    <p class="subtitle">Module for managing appointment requests — submitting, approving, and linking to appointment schedules.</p>
+    <span class="badge">v15.0</span>
+    <span class="badge">AGPL-3</span>
+    <span class="badge">PT. Simetri Sinergi Indonesia</span>
+
+    <!-- Description -->
+    <div class="section">
+        <h2><img src="../img/info.png" alt="info" />Description</h2>
+        <p>
+            <strong>Appointment Request</strong> extends the base Appointment module by providing a formal
+            request workflow. Users can submit appointment requests, select the appointment type and desired
+            date, and wait for an appointee to assign an available schedule slot. The module integrates
+            with the SSI approval and policy frameworks for multi-level validation.
+        </p>
+    </div>
+
+    <!-- Key Features -->
+    <div class="section">
+        <h2><img src="../img/medal.png" alt="features" />Key Features</h2>
+        <ul>
+            <li>Multi-step workflow: Draft → Confirm → Open → Done / Cancel / Reject</li>
+            <li>Multi-level approval via <code>ssi_multiple_approval_mixin</code></li>
+            <li>Policy-based access control per state via <code>ssi_policy_mixin</code></li>
+            <li>Automatic sequence numbering for each request</li>
+            <li>Link appointment request to available appointment schedules</li>
+            <li>Configurable days-offset per appointment type for scheduling flexibility</li>
+            <li>Online / Offline appointment method selection</li>
+            <li>Auto-subscribe followers between request and schedule</li>
+        </ul>
+    </div>
+
+    <!-- Use Cases -->
+    <div class="section">
+        <h2><img src="../img/workflow.png" alt="use cases" />Use Cases / Context</h2>
+        <ul>
+            <li>Organizations requiring formal request submission before an appointment is scheduled</li>
+            <li>Scenarios where multiple approvers must validate a request before assigning a slot</li>
+            <li>Teams needing audit trail and status tracking for all appointment requests</li>
+        </ul>
+    </div>
+
+    <!-- Installation -->
+    <div class="section">
+        <h2><img src="../img/download.png" alt="install" />Installation &amp; Usage</h2>
+        <p>Install <strong>Appointment Request</strong> from the Apps menu. This module requires <code>ssi_appointment</code> to be installed first.</p>
+        <ol>
+            <li>Go to <strong>Appointments → Requests</strong></li>
+            <li>Create a new request and fill in Contact, Type, and Date fields</li>
+            <li>Submit for approval; an approver assigns the schedule once approved</li>
+            <li>Once the schedule is linked and confirmed, the request moves to <em>Done</em></li>
+        </ol>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section">
+        <h2><img src="../img/questions.png" alt="faq" />FAQ</h2>
+        <ul>
+            <li><strong>Q: Can I cancel a request after approval?</strong><br />
+                A: Yes, cancellation is available from the Open state if permitted by policy settings.</li>
+            <li><strong>Q: What is the Days Offset?</strong><br />
+                A: It defines how many days after the requested date the appointment can earliest be scheduled. Default is set on the Appointment Type.</li>
+            <li><strong>Q: Why can't I see available schedules?</strong><br />
+                A: Schedules are computed based on the request type, appointee, and date. Make sure there are <em>Ready</em> schedules that match the criteria.</li>
+        </ul>
+    </div>
+
+    <!-- Bug Tracker -->
+    <div class="section">
+        <h2><img src="../img/bug.png" alt="bug" />Bug Tracker</h2>
+        <p>
+            Bugs are tracked on
+            <a href="https://github.com/simetri-sinergi-id/ssi-appointment/issues" target="_blank">
+                GitHub Issues
+            </a>.
+            In case of trouble, please check there if your issue has already been reported.
+            If you spotted it first, help us smash it by providing detailed and welcome feedback.
+        </p>
+    </div>
+
+    <!-- Credits -->
+    <div class="section">
+        <h2><img src="../img/circuit.png" alt="credits" />Credits</h2>
+        <table class="credits-table">
+            <tr><td>Author</td><td>PT. Simetri Sinergi Indonesia</td></tr>
+            <tr><td>Website</td><td><a href="https://github.com/simetri-sinergi-id/ssi-appointment" target="_blank">simetri-sinergi-id/ssi-appointment</a></td></tr>
+            <tr><td>License</td><td>AGPL-3.0 or later</td></tr>
+            <tr><td>Contributors</td><td>PT. Simetri Sinergi Indonesia</td></tr>
+        </table>
+    </div>
+</div>
+</body>
+</html>

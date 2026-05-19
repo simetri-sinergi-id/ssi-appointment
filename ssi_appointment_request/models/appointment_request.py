@@ -1,6 +1,5 @@
-# Copyright 2022 OpenSynergy Indonesia
-# Copyright 2022 PT. Simetri Sinergi Indonesia
-# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+# Copyright 2026 PT. Simetri Sinergi Indonesia
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from dateutil.relativedelta import relativedelta
 
@@ -69,6 +68,7 @@ class AppointmentRequest(models.Model):
         readonly=True,
         states={"draft": [("readonly", False)]},
         default="-",
+        help="Title or subject of the appointment request.",
     )
     partner_id = fields.Many2one(
         string="Contact",
@@ -85,12 +85,14 @@ class AppointmentRequest(models.Model):
                 ("readonly", False),
             ],
         },
+        help="Contact person (individual) submitting the appointment request.",
     )
     commercial_partner_id = fields.Many2one(
         string="Commercial Contact",
         comodel_name="res.partner",
         related="partner_id.commercial_partner_id",
         store=True,
+        help="Parent company of the contact person.",
     )
     type_id = fields.Many2one(
         string="Type",
@@ -103,12 +105,14 @@ class AppointmentRequest(models.Model):
                 ("readonly", False),
             ],
         },
+        help="Category of appointment being requested.",
     )
     allowed_appointee_ids = fields.Many2many(
         string="Allowed Appointee on Request",
         comodel_name="res.users",
         related="type_id.allowed_appointee_ids",
         store=False,
+        help="List of users eligible to handle this appointment type (from type settings).",
     )
     appointee_id = fields.Many2one(
         string="Appointee",
@@ -120,6 +124,7 @@ class AppointmentRequest(models.Model):
                 ("readonly", False),
             ],
         },
+        help="Staff member assigned to handle this appointment request.",
     )
     appointment_method = fields.Selection(
         string="Method",
@@ -136,6 +141,7 @@ class AppointmentRequest(models.Model):
                 ("readonly", False),
             ],
         },
+        help="Whether the appointment will be conducted online or in person.",
     )
 
     @api.model
@@ -148,6 +154,7 @@ class AppointmentRequest(models.Model):
         readonly=True,
         states={"draft": [("readonly", False)]},
         default=lambda self: self._default_date(),
+        help="Requested date for the appointment.",
     )
     date_offset = fields.Integer(
         string="Days Offset",
@@ -158,12 +165,15 @@ class AppointmentRequest(models.Model):
                 ("readonly", False),
             ],
         },
+        help="Minimum number of days from the requested date before "
+        "the appointment can be scheduled.",
     )
     allowed_appointment_ids = fields.Many2many(
         string="Allowed Appointments",
         comodel_name="appointment_schedule",
         compute="_compute_allowed_appointment_ids",
         store=False,
+        help="Available appointment schedules matching this request criteria.",
     )
     appointment_id = fields.Many2one(
         string="# Appointment",
@@ -174,18 +184,21 @@ class AppointmentRequest(models.Model):
                 ("readonly", False),
             ],
         },
+        help="Appointment schedule assigned to fulfill this request.",
     )
     appointment_date = fields.Date(
         string="Appointment Date",
         related="appointment_id.date",
         readonly=True,
         store=True,
+        help="Date of the assigned appointment schedule.",
     )
     appointment_time_slot_id = fields.Many2one(
         string="Appointment Time Slot",
         comodel_name="appointment_time_slot",
         related="appointment_id.time_slot_id",
         store=True,
+        help="Time slot of the assigned appointment schedule.",
     )
     state = fields.Selection(
         string="State",
@@ -201,6 +214,7 @@ class AppointmentRequest(models.Model):
         default="draft",
         required=True,
         readonly=True,
+        help="Current workflow state of the appointment request.",
     )
 
     @api.depends(
