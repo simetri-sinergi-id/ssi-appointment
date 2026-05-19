@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 14.0\n"
+"Project-Id-Version: Odoo Server 15.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -27,6 +27,16 @@ msgstr ""
 #: code:addons/ssi_appointment/controllers/portal.py:0
 #, python-format
 msgid "# Schedule"
+msgstr ""
+
+#. module: ssi_appointment
+#: model:appointment_time_slot,name:ssi_appointment.demo_time_slot1
+msgid "08.30 to 10.00 - (test)"
+msgstr ""
+
+#. module: ssi_appointment
+#: model:appointment_time_slot,name:ssi_appointment.demo_time_slot2
+msgid "10.00 to 11.30 - (test)"
 msgstr ""
 
 #. module: ssi_appointment
@@ -207,6 +217,11 @@ msgid "Activity Type Icon"
 msgstr ""
 
 #. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__co_appointee_ids
+msgid "Additional users participating as co-appointees in this appointment."
+msgstr ""
+
+#. module: ssi_appointment
 #: model:res.groups,name:ssi_appointment.appointment_schedule_all_group
 msgid "All"
 msgstr ""
@@ -309,6 +324,23 @@ msgstr ""
 #. module: ssi_appointment
 #: model:ir.actions.act_window,name:ssi_appointment.appointment_type_action
 msgid "Appointment Types"
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__allowed_type_ids
+msgid ""
+"Appointment types allowed for the selected appointee (computed from "
+"appointee settings)."
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__type_ids
+msgid "Appointment types selected for this schedule."
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_res_users__allowed_appointment_type_ids
+msgid "Appointment types that this user is allowed to handle as an appointee."
 msgstr ""
 
 #. module: ssi_appointment
@@ -420,6 +452,12 @@ msgid "Cancelled"
 msgstr ""
 
 #. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_time_slot__note
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_type__note
+msgid "Catatan tambahan untuk master data ini."
+msgstr ""
+
+#. module: ssi_appointment
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule__co_appointee_ids
 msgid "Co-Appointees"
 msgstr ""
@@ -438,6 +476,11 @@ msgstr ""
 #. module: ssi_appointment
 #: model_terms:ir.ui.view,arch_db:ssi_appointment.appointment_schedule_view_search
 msgid "Commercial Partner"
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__commercial_partner_id
+msgid "Commercial entity of the contact (company or parent partner)."
 msgstr ""
 
 #. module: ssi_appointment
@@ -499,6 +542,11 @@ msgid "Created on"
 msgstr ""
 
 #. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__state
+msgid "Current workflow state of the appointment schedule."
+msgstr ""
+
+#. module: ssi_appointment
 #: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__access_url
 msgid "Customer Portal URL"
 msgstr ""
@@ -511,10 +559,14 @@ msgid "Date"
 msgstr ""
 
 #. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_time_slot__sequence
+msgid "Determines the display order of this time slot."
+msgstr ""
+
+#. module: ssi_appointment
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule__display_name
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_time_slot__display_name
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_type__display_name
-#: model:ir.model.fields,field_description:ssi_appointment.field_res_users__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -542,17 +594,15 @@ msgid "End"
 msgstr ""
 
 #. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_time_slot__time_end
+msgid "End time of this appointment slot (in hours, e.g. 10.0 = 10:00)."
+msgstr ""
+
+#. module: ssi_appointment
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_time_slot__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_type__message_follower_ids
 msgid "Followers"
-msgstr ""
-
-#. module: ssi_appointment
-#: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule__message_channel_ids
-#: model:ir.model.fields,field_description:ssi_appointment.field_appointment_time_slot__message_channel_ids
-#: model:ir.model.fields,field_description:ssi_appointment.field_appointment_type__message_channel_ids
-msgid "Followers (Channels)"
 msgstr ""
 
 #. module: ssi_appointment
@@ -570,6 +620,18 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: ssi_appointment
+#: model:appointment_type,name:ssi_appointment.demo_appointment_type1
+msgid "Functional Consultation - (test)"
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule__has_message
+#: model:ir.model.fields,field_description:ssi_appointment.field_appointment_time_slot__has_message
+#: model:ir.model.fields,field_description:ssi_appointment.field_appointment_type__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: ssi_appointment
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule__host_id
 msgid "Host"
 msgstr ""
@@ -578,7 +640,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule__id
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_time_slot__id
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_type__id
-#: model:ir.model.fields,field_description:ssi_appointment.field_res_users__id
 msgid "ID"
 msgstr ""
 
@@ -619,6 +680,11 @@ msgid "In Progress"
 msgstr ""
 
 #. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__appointment_method
+msgid "Indicates whether the appointment will be held online or in-person."
+msgstr ""
+
+#. module: ssi_appointment
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule__appointment_invitation_link
 msgid "Invitation Link"
 msgstr ""
@@ -634,7 +700,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule____last_update
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_time_slot____last_update
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_type____last_update
-#: model:ir.model.fields,field_description:ssi_appointment.field_res_users____last_update
 msgid "Last Modified on"
 msgstr ""
 
@@ -650,6 +715,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_time_slot__write_date
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_type__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_type__allowed_appointee_ids
+msgid ""
+"List of users who are allowed to be appointed for this appointment type."
 msgstr ""
 
 #. module: ssi_appointment
@@ -715,6 +786,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_time_slot__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_type__my_activity_date_deadline
 msgid "My Activity Deadline"
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_time_slot__name
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_type__name
+msgid "Nama master data."
 msgstr ""
 
 #. module: ssi_appointment
@@ -836,6 +913,16 @@ msgid "Ready to Start"
 msgstr ""
 
 #. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__cancel_reason_id
+msgid "Reason for cancelling this document."
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__terminate_reason_id
+msgid "Reason for terminating this document."
+msgstr ""
+
+#. module: ssi_appointment
 #: model:ir.model.fields.selection,name:ssi_appointment.selection__appointment_schedule__state__reject
 msgid "Reject"
 msgstr ""
@@ -892,6 +979,11 @@ msgid "Result"
 msgstr ""
 
 #. module: ssi_appointment
+#: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule__reviewer_id
+msgid "Reviewer"
+msgstr ""
+
+#. module: ssi_appointment
 #: model:ir.ui.menu,name:ssi_appointment.appointment_schedule_menu
 msgid "Schedules"
 msgstr ""
@@ -920,6 +1012,11 @@ msgid ""
 msgstr ""
 
 #. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_time_slot__time_start
+msgid "Start time of this appointment slot (in hours, e.g. 8.5 = 08:30)."
+msgstr ""
+
+#. module: ssi_appointment
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule__state
 msgid "State"
 msgstr ""
@@ -941,6 +1038,11 @@ msgid ""
 msgstr ""
 
 #. module: ssi_appointment
+#: model:appointment_type,name:ssi_appointment.demo_appointment_type2
+msgid "Technical Consultation - (test)"
+msgstr ""
+
+#. module: ssi_appointment
 #: model:ir.model.fields.selection,name:ssi_appointment.selection__appointment_schedule__state__terminate
 msgid "Terminate"
 msgstr ""
@@ -956,6 +1058,36 @@ msgid ""
 "Terminate policy\n"
 "\n"
 "* If active user can see and execute 'Terminate' button"
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__partner_id
+msgid "The contact person associated with this appointment."
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__date
+msgid "The scheduled date for this appointment."
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__type_id
+msgid "The specific appointment type selected for this schedule."
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__time_slot_id
+msgid "The time slot allocated for this appointment."
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__host_id
+msgid "The user who hosts or facilitates this appointment session."
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__appointee_id
+msgid "The user who will conduct this appointment."
 msgstr ""
 
 #. module: ssi_appointment
@@ -984,6 +1116,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule__title
 #: model_terms:ir.ui.view,arch_db:ssi_appointment.portal_my_appointment_schedules
 msgid "Title"
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__title
+msgid "Title or short description of this appointment schedule."
 msgstr ""
 
 #. module: ssi_appointment
@@ -1019,6 +1156,16 @@ msgid "Types"
 msgstr ""
 
 #. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__appointment_invitation_link
+msgid "URL link sent to participants for joining the online appointment."
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__appointment_video_link
+msgid "URL of the video call recording or live session for this appointment."
+msgstr ""
+
+#. module: ssi_appointment
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_schedule__message_unread
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_time_slot__message_unread
 #: model:ir.model.fields,field_description:ssi_appointment.field_appointment_type__message_unread
@@ -1045,6 +1192,14 @@ msgid ""
 "* Create user can be different with responsible user\n"
 "* Automatically filled with user that initiate document creation.\n"
 "  Default responsible can be changed."
+msgstr ""
+
+#. module: ssi_appointment
+#: model:ir.model.fields,help:ssi_appointment.field_appointment_schedule__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
 msgstr ""
 
 #. module: ssi_appointment
